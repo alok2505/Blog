@@ -1,20 +1,33 @@
 import mongoose from 'mongoose';
 
-const blogSchema = new mongoose.Schema({
+const categorySchema = new mongoose.Schema({
+    name: {
+        type: String,
+        required: true,
+        unique: true,
+        trim: true,
+    }
+}, { timestamps: true });
+
+const postSchema = new mongoose.Schema({
     title: {
         type: String,
         required: true,
+        trim: true,
     },
     body: {
         type: String,
         required: true,
+        trim: true,
     },
     category: {
-        type: String,
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Category',
         required: true,
     }
-});
+}, { timestamps: true });
 
-const Blog = mongoose.model('Blog', blogSchema);
+export const Category = mongoose.model('Category', categorySchema);
+export const Post = mongoose.model('Post', postSchema);
 
-export default Blog;    
+export default Post;
